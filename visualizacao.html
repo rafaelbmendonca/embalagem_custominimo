@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Embalagem de custo mínimo · MATA95</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14213d;--mute:#5b6679;--line:#d3d9e2;--acc:#0b6e6e;--accbg:#dff1ef;--warn:#8a5a00;
+  --s1:#d5ece9;--s2:#a9d8d2;--s3:#7cc0b8;--st:#14213d;--real:#9aa3b2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#17202f;--ink:#e6ebf3;--mute:#9aa6ba;--line:#2a3548;--acc:#4fd1c5;--accbg:#12332f;--warn:#e9b44c;
+  --s1:#2b4a52;--s2:#356068;--s3:#3f7580;--st:#9ad9d1;--real:#566176}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+.hero{background:linear-gradient(135deg,#10203f,#0b4f58);color:#fff;padding:30px 16px}
+.hero div{max-width:980px;margin:0 auto}
+.hero small{color:#9fc3c8;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:4px 0 8px;font-weight:800;letter-spacing:-.02em}
+.lead{color:#c3d3ea;margin:0;max-width:64ch}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 10px 26px -18px rgba(20,33,61,.35)}
+h2{font:600 19px "Archivo Narrow",Archivo,sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--acc)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fmt{display:flex;gap:10px;flex-wrap:wrap}
+.fmt label{flex:1 1 220px;display:flex;gap:10px;align-items:center;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer}
+.fmt input{width:auto}
+.fmt label:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+button{background:var(--acc);color:var(--card);border:0;border-radius:8px;padding:12px 22px;font:600 16px Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px var(--acc)}
+button.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:8px 14px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.err{color:#b3261e;margin-top:10px;font-weight:600}
+.note{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+.kv th{width:42%}
+.scroll{overflow-x:auto}
+.best{background:var(--accbg)}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.big div{background:var(--accbg);border-radius:8px;padding:10px 12px;border-left:4px solid var(--acc)}
+.big b{display:block;font-size:26px;font-weight:800}
+.big span{font-size:13px;color:var(--mute)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.fig{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+canvas{width:100%;height:340px;display:block;cursor:grab;touch-action:none}
+.sv{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.sv text{fill:var(--ink);font:12px Archivo,sans-serif}
+.sv .ax{fill:none;stroke:var(--mute)}
+.sv .cv{fill:none;stroke:var(--acc);stroke-width:2.5}
+.sv .tg{stroke:#e07a1f;stroke-width:2}
+.sv .tr{fill:none;stroke:var(--mute);stroke-dasharray:6 4}
+.sv .p1{fill:var(--s1);stroke:var(--st);stroke-width:1}
+.passo{background:var(--accbg);border-radius:8px;padding:10px 12px;margin-top:10px;min-height:48px}
+.ok{color:#15803d;font-weight:700}.falha{color:#b3261e;font-weight:700}
+.teste td:first-child{width:90px}
+details summary{cursor:pointer;font-size:17px}
+details p{margin:10px 0 0;max-width:80ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <small>MATA95 · Complemento de Cálculo</small>
+  <h1>Embalagem de custo mínimo</h1>
+  <p class="lead">Escolha lata ou caixa, informe o volume e o preço do material. O programa encontra as dimensões mais baratas com Multiplicadores de Lagrange, confere a resposta pela descida do gradiente e estima quantas unidades cabem num caminhão.</p>
+</div></header>
+
+<main>
+<section class="card">
+  <h2>1. Formato</h2>
+  <div class="fmt">
+    <label><input type="radio" name="fmt" value="lata" checked> Lata cilíndrica</label>
+    <label><input type="radio" name="fmt" value="caixa"> Caixa retangular</label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Embalagem</h2>
+  <div class="grid">
+    <div><label for="V">Volume V (cm³ = ml)</label><input id="V" type="number" step="any" value="350"></div>
+    <div class="soLata"><label for="a">Lateral, a (R$/cm²)</label><input id="a" type="number" step="any" value="0.010"></div>
+    <div class="soLata"><label for="b">Tampa e fundo, b (R$/cm²)</label><input id="b" type="number" step="any" value="0.015"></div>
+    <div class="soCaixa"><label for="p">Tampa e fundo, p (R$/cm²)</label><input id="p" type="number" step="any" value="0.008"></div>
+    <div class="soCaixa"><label for="q">Laterais, q (R$/cm²)</label><input id="q" type="number" step="any" value="0.005"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Compartimento do caminhão (cm)</h2>
+  <div class="grid">
+    <div><label for="L">Comprimento L</label><input id="L" type="number" step="any" value="120"></div>
+    <div><label for="W">Largura W</label><input id="W" type="number" step="any" value="100"></div>
+    <div><label for="H">Altura H</label><input id="H" type="number" step="any" value="100"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Embalagem real (opcional)</h2>
+  <p class="note" style="margin-top:0">Medidas de uma embalagem do mercado, para ver quanto ela gasta a mais que a ideal.</p>
+  <div class="grid">
+    <div class="soLata"><label for="rd">Diâmetro (cm)</label><input id="rd" type="number" step="any" placeholder="ex.: 6.6"></div>
+    <div class="soLata"><label for="rh">Altura (cm)</label><input id="rh" type="number" step="any" placeholder="ex.: 12.2"></div>
+    <div class="soCaixa"><label for="rx">Comprimento (cm)</label><input id="rx" type="number" step="any" placeholder="ex.: 12"></div>
+    <div class="soCaixa"><label for="ry">Largura (cm)</label><input id="ry" type="number" step="any" placeholder="ex.: 8"></div>
+    <div class="soCaixa"><label for="rz">Altura (cm)</label><input id="rz" type="number" step="any" placeholder="ex.: 10.5"></div>
+  </div>
+  <div class="row"><button id="go" type="button">Calcular</button></div>
+  <div id="err" class="err" role="alert"></div>
+</section>
+
+<div id="out" hidden>
+  <section class="card" id="resultado"></section>
+
+  <section class="card">
+    <h2>Embalagem em 3D</h2>
+    <canvas id="c3d" aria-label="Embalagem em 3D"></canvas>
+    <p class="note" id="leg3d"></p>
+  </section>
+
+  <section class="card">
+    <h2>Conferência: descida do gradiente</h2>
+    <p class="note" id="gdTexto" style="margin-top:0"></p>
+    <div id="gdPlot"></div>
+    <div class="row">
+      <button class="sec" id="gdIni">⏮ Início</button>
+      <button class="sec" id="gdProx">Próximo passo ▶</button>
+      <button id="gdPlay">▶ Animar</button>
+      <span class="note" id="gdCont"></span>
+    </div>
+    <div class="passo" id="gdPasso"></div>
+  </section>
+
+  <section class="card" id="caminhao"></section>
+  <section class="card" id="real" hidden></section>
+  <section class="card" id="formatos"></section>
+  <section class="card" id="conclusao"></section>
+
+  <details class="card"><summary><b>Fundamentação: Multiplicadores de Lagrange</b></summary>
+    <p><b>Ideia.</b> Minimizar o custo C mantendo o volume fixo. No ponto ótimo, os gradientes do custo e do volume são paralelos: ∇C = λ∇V.</p>
+    <p><b>Lata.</b> C = 2πa·rh + 2πb·r² e V = πr²h. De ∂/∂h: 2πar = λπr², logo λ = 2a/r. De ∂/∂r: 2πah + 4πbr = λ·2πrh = 4πah, ou seja, h = 2(b/a)r. Na restrição, r = (aV/2πb)^(1/3).</p>
+    <p><b>Caixa.</b> C = 2pxy + 2qxz + 2qyz e V = xyz. Subtraindo as duas primeiras equações de Lagrange sai x = y. Da terceira, λ = 4q/x, e na primeira z = (p/q)x. Com a restrição, x = y = (qV/p)^(1/3).</p>
+    <p><b>Por que é mínimo.</b> Trocando a restrição no custo, ele vira função de uma variável, com 2ª derivada positiva em todo o domínio (curva "em U").</p>
+  </details>
+
+  <section class="card"><h2>Limitações do modelo</h2>
+    <p class="note" style="margin:0">Espessura desprezada, superfícies ideais e preço por área constante. O carregamento usa fileiras alinhadas, sem encaixe intercalado, folgas, paletes, peso máximo ou estabilidade: é uma estimativa geométrica.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Testes de exemplo</h2>
+  <p class="note" style="margin-top:0">Os mesmos testes do arquivo Python (<code>python embalagem_custo_minimo.py testes</code>), rodando aqui no navegador.</p>
+  <button class="sec" id="tRodar">▶ Rodar testes</button>
+  <div class="scroll"><table class="teste" id="tLista" style="margin-top:10px"></table></div>
+  <p id="tResumo" style="font-weight:600"></p>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const f = (n, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const brl = n => "R$ " + f(n, n < 1 ? 4 : 2);
+const formato = () => document.querySelector("input[name=fmt]:checked").value;
+const ler = id => { const t = $(id).value.trim(); return t === "" ? null : parseFloat(t.replace(",", ".")); };
+
+/* ===================== 1. MODELO ===================== */
+const custoLata  = (r, h, a, b) => 2*PI*a*r*h + 2*PI*b*r*r;       // lateral + tampa e fundo
+const custoCaixa = (x, y, z, p, q) => 2*p*x*y + 2*q*(x*z + y*z);   // tampa e fundo + 4 laterais
+const areaLata   = (r, h) => 2*PI*r*h + 2*PI*r*r;
+const areaCaixa  = (x, y, z) => 2*(x*y + x*z + y*z);
+
+/* ===================== 2. SOLUÇÃO DE LAGRANGE ===================== */
+function otimoLata(V, a, b) {
+  const r = Math.cbrt(a*V/(2*PI*b));        // r = ∛(aV / 2πb)
+  return { r, h: 2*(b/a)*r };               // h = 2(b/a)·r
+}
+function otimoCaixa(V, p, q) {
+  const x = Math.cbrt(q*V/p);               // x = y = ∛(qV / p)
+  return { x, y: x, z: (p/q)*x };           // z = (p/q)·x
+}
+
+/* ===================== 3. DESCIDA DO GRADIENTE =====================
+   Com o volume fixo, o custo vira função de UMA variável:
+     lata:  C(r) = 2aV/r + 2πb·r²       (h = V/πr²)
+     caixa: C(x) = 2p·x² + 4qV/x        (y = x e z = V/x²)
+   A cada passo andamos CONTRA a derivada: x ← x − t·C'(x).          */
+function funcoes(tipo, V, c) {
+  return tipo === "lata"
+    ? { C: r => 2*c.a*V/r + 2*PI*c.b*r*r, dC: r => -2*c.a*V/(r*r) + 4*PI*c.b*r, inicio: Math.cbrt(V) }
+    : { C: x => 2*c.p*x*x + 4*c.q*V/x,    dC: x => 4*c.p*x - 4*c.q*V/(x*x),     inicio: 2*Math.cbrt(V) };
+}
+
+function descidaGradiente(C, dC, x0) {
+  let x = x0, t = 1;
+  const passos = [{ x, c: C(x), d: dC(x) }];
+  for (let k = 1; k <= 500; k++) {
+    const d = dC(x);
+    if (Math.abs(d)*Math.abs(x) <= 1e-9*C(x)) break;          // derivada ≈ 0: chegamos ao mínimo
+    // Armijo: reduz o passo t até o custo realmente diminuir
+    while (!(x - t*d > 0 && C(x - t*d) <= C(x) - 1e-4*t*d*d) && t > 1e-300) t /= 2;
+    if (Math.abs(t*d) <= 1e-13*x) break;                       // não anda mais (precisão do computador)
+    x -= t*d;
+    passos.push({ x, c: C(x), d: dC(x), t, dAnt: d });
+    t *= 2;                                                     // tenta um passo maior na próxima
+  }
+  return passos;
+}
+
+/* ===================== 4. CAMINHÃO ===================== */
+const E = 1e-9;
+function cargaLata(r, h, T) {               // testa o eixo da lata alinhado a cada dimensão
+  const d = 2*r, [L, W, H] = T; let melhor = null;
+  [[L, W, H, "em pé", "L", "W"], [L, H, W, "deitada, eixo na largura", "L", "H"], [W, H, L, "deitada, eixo no comprimento", "W", "H"]]
+    .forEach(([u, v, w, nome, nu, nv]) => {
+      const cu = Math.floor(u/d + E), cv = Math.floor(v/d + E), cw = Math.floor(w/h + E), n = cu*cv*cw;
+      if (!melhor || n > melhor.n) melhor = { n, nome, nu, nv, U: u, Vv: v, fu: d, fv: d, cu, cv, cw, redondo: true };
+    });
+  return melhor;
+}
+function cargaCaixa(dims, T) {              // testa as 6 orientações da caixa
+  const [L, W, H] = T, [x, y, z] = dims; let melhor = null;
+  [[x, y, z], [x, z, y], [y, x, z], [y, z, x], [z, x, y], [z, y, x]].forEach(([d1, d2, d3]) => {
+    const cu = Math.floor(L/d1 + E), cv = Math.floor(W/d2 + E), cw = Math.floor(H/d3 + E), n = cu*cv*cw;
+    if (!melhor || n > melhor.n) melhor = { n, nome: `${f(d1)} × ${f(d2)} × ${f(d3)} cm ao longo de L × W × H`, nu: "L", nv: "W", U: L, Vv: W, fu: d1, fv: d2, cu, cv, cw };
+  });
+  return melhor;
+}
+
+/* ===================== CÁLCULO COMPLETO ===================== */
+function resolver(tipo, V, c, T) {
+  if (tipo === "lata") {
+    const { r, h } = otimoLata(V, c.a, c.b);
+    return { tipo, nome: "Lata cilíndrica", dims: [r, h], custo: custoLata(r, h, c.a, c.b), area: areaLata(r, h),
+             carga: cargaLata(r, h, T), linhas: [["Raio r", r], ["Altura h", h], ["Diâmetro", 2*r]] };
+  }
+  const { x, y, z } = otimoCaixa(V, c.p, c.q);
+  return { tipo, nome: "Caixa retangular", dims: [x, y, z], custo: custoCaixa(x, y, z, c.p, c.q), area: areaCaixa(x, y, z),
+           carga: cargaCaixa([x, y, z], T), linhas: [["Comprimento x", x], ["Largura y", y], ["Altura z", z]] };
+}
+
+let estado = null;
+
+function calcular() {
+  $("err").textContent = "";
+  const tipo = formato(), V = ler("V"), T = [ler("L"), ler("W"), ler("H")];
+  const c = { a: ler("a"), b: ler("b"), p: ler("p"), q: ler("q") };
+  const obrig = [["Volume", V], ["L", T[0]], ["W", T[1]], ["H", T[2]], ...(tipo === "lata" ? [["a", c.a], ["b", c.b]] : [["p", c.p], ["q", c.q]])];
+  const ruim = obrig.find(([, v]) => !(v > 0));
+  if (ruim) { $("err").textContent = `Informe um valor maior que zero em “${ruim[0]}”.`; $("out").hidden = true; return; }
+
+  const medidas = (tipo === "lata" ? ["rd", "rh"] : ["rx", "ry", "rz"]).map(ler);
+  const preenchidas = medidas.filter(v => v !== null);
+  if (preenchidas.length && (preenchidas.length < medidas.length || !medidas.every(v => v > 0))) {
+    $("err").textContent = "Preencha todas as medidas da embalagem real com valores positivos (ou deixe todas vazias).";
+    $("out").hidden = true; return;
+  }
+  const real = preenchidas.length ? medidas : null;
+
+  const res = resolver(tipo, V, c, T);
+  const fn = funcoes(tipo, V, c);
+  estado = { tipo, V, c, T, res, real, fn, passos: descidaGradiente(fn.C, fn.dC, fn.inicio), i: 0, yaw: -0.6, pitch: 0.45 };
+
+  mostrarResultado(); mostrarCaminhao(); mostrarReal(); mostrarFormatos(); mostrarConclusao();
+  $("out").hidden = false;
+  desenhar3D(); mostrarPasso();
+}
+
+/* ===================== RESULTADOS ===================== */
+const tabela = linhas => '<div class="scroll"><table class="kv">' + linhas.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("") + "</table></div>";
+
+function mostrarResultado() {
+  const { res, V, T } = estado, vT = T[0]*T[1]*T[2], uso = res.carga.n*V/vT*100;
+  $("resultado").innerHTML = `<h2>Resultado: ${res.nome}</h2>
+    <div class="big">
+      <div><b>${brl(res.custo)}</b><span>custo por embalagem</span></div>
+      <div><b>${res.linhas.slice(0, res.tipo === "lata" ? 2 : 3).map(([, v]) => f(v, 1)).join(" × ")} cm</b><span>${res.tipo === "lata" ? "raio × altura" : "comprimento × largura × altura"}</span></div>
+      <div><b>${res.carga.n.toLocaleString("pt-BR")}</b><span>unidades no caminhão</span></div>
+    </div>` +
+    tabela([...res.linhas.map(([k, v]) => [k, f(v) + " cm"]),
+      ["Área de material", f(res.area) + " cm²"],
+      ["Proporção", res.tipo === "lata" ? `altura ÷ diâmetro = ${f(res.dims[1]/(2*res.dims[0]))} (= b/a)` : `altura ÷ lado da base = ${f(res.dims[2]/res.dims[0])} (= p/q)`],
+      ["Aproveitamento do caminhão", f(uso, 1) + "%"]]);
+}
+
+function mostrarCaminhao() {
+  const { res, V, T } = estado, ld = res.carga, vT = T[0]*T[1]*T[2], uso = ld.n*V/vT*100;
+  const s = Math.min(420/ld.U, 230/ld.Vv), W0 = ld.U*s, H0 = ld.Vv*s, ox = 34, oy = 22;
+  let g = `<rect class="tr" x="${ox}" y="${oy}" width="${W0}" height="${H0}"/>`;
+  if (ld.cu*ld.cv <= 1600) for (let i = 0; i < ld.cu; i++) for (let j = 0; j < ld.cv; j++)
+    g += ld.redondo ? `<circle class="p1" cx="${ox + (i + .5)*ld.fu*s}" cy="${oy + (j + .5)*ld.fv*s}" r="${ld.fu*s/2}"/>`
+                    : `<rect class="p1" x="${ox + i*ld.fu*s}" y="${oy + j*ld.fv*s}" width="${ld.fu*s}" height="${ld.fv*s}"/>`;
+  $("caminhao").innerHTML = `<h2>Carregamento no caminhão</h2>
+    <div class="big"><div><b>${ld.n.toLocaleString("pt-BR")}</b><span>unidades</span></div><div><b>${f(uso, 1)}%</b><span>do espaço ocupado</span></div></div>
+    <div class="bar"><i style="width:${Math.min(100, uso)}%"></i></div><br>
+    <svg class="sv" style="max-width:440px" viewBox="0 0 ${ox + W0 + 12} ${oy + H0 + 12}" role="img" aria-label="Vista do carregamento">${g}
+      <text x="${ox + W0/2}" y="${oy - 7}" text-anchor="middle">${ld.nu} = ${f(ld.U, 0)} cm</text>
+      <text transform="translate(${ox - 10},${oy + H0/2}) rotate(-90)" text-anchor="middle">${ld.nv} = ${f(ld.Vv, 0)} cm</text></svg>
+    <p class="note">${ld.n ? `Melhor orientação: ${ld.nome}. Vista de cima: ${ld.cu} × ${ld.cv} por camada, ${ld.cw} ${ld.cw === 1 ? "camada" : "camadas"}.` : "Nenhuma unidade cabe no compartimento."}</p>`;
+}
+
+function mostrarReal() {
+  const { tipo, c, real } = estado;
+  $("real").hidden = !real; if (!real) return;
+  let Vr, cr, co, ideal;
+  if (tipo === "lata") {
+    const [d, h] = real; Vr = PI*(d/2)**2*h;                    // mesmo volume da lata medida
+    const o = otimoLata(Vr, c.a, c.b); cr = custoLata(d/2, h, c.a, c.b); co = custoLata(o.r, o.h, c.a, c.b);
+    ideal = `r = ${f(o.r)} cm, h = ${f(o.h)} cm`;
+  } else {
+    Vr = real[0]*real[1]*real[2];
+    const o = otimoCaixa(Vr, c.p, c.q); cr = custoCaixa(...real, c.p, c.q); co = custoCaixa(o.x, o.y, o.z, c.p, c.q);
+    ideal = `${f(o.x)} × ${f(o.y)} × ${f(o.z)} cm`;
+  }
+  const extra = (cr/co - 1)*100;
+  $("real").innerHTML = `<h2>Embalagem real × ideal</h2>
+    <div class="big"><div><b>${f(extra, 1)}%</b><span>de material a mais que a ideal</span></div><div><b>${brl(cr - co)}</b><span>de diferença por unidade</span></div></div>` +
+    tabela([["Volume da embalagem medida", f(Vr, 1) + " cm³"],
+            ["Real", (tipo === "lata" ? `r = ${f(real[0]/2)} cm, h = ${f(real[1])} cm` : real.map(v => f(v)).join(" × ") + " cm") + ` → ${brl(cr)}`],
+            ["Ideal com o mesmo volume", `${ideal} → ${brl(co)}`]]) +
+    (tipo === "lata" ? `<p class="note">Pela proporção medida (altura ÷ diâmetro = ${f(real[1]/real[0])}), essa lata seria a ideal se a tampa custasse ${f(real[1]/real[0])}× o preço da lateral.</p>` : "");
+}
+
+function mostrarFormatos() {
+  const { V, c, T } = estado;
+  const ok = { lata: c.a > 0 && c.b > 0, caixa: c.p > 0 && c.q > 0 };
+  if (!ok.lata || !ok.caixa) { $("formatos").innerHTML = '<h2>Lata × caixa</h2><p class="note">Preencha os preços dos dois formatos para comparar.</p>'; return; }
+  const cols = [resolver("lata", V, c, T), resolver("caixa", V, c, T)];
+  const minC = Math.min(...cols.map(x => x.custo)), maxN = Math.max(...cols.map(x => x.carga.n));
+  $("formatos").innerHTML = `<h2>Lata × caixa (mesmo volume)</h2><div class="scroll"><table>
+    <tr><th></th>${cols.map(x => `<th>${x.nome}</th>`).join("")}</tr>
+    <tr><th>Custo por unidade</th>${cols.map(x => `<td${x.custo === minC ? ' class="best"' : ""}>${brl(x.custo)}</td>`).join("")}</tr>
+    <tr><th>Área de material</th>${cols.map(x => `<td>${f(x.area)} cm²</td>`).join("")}</tr>
+    <tr><th>Unidades no caminhão</th>${cols.map(x => `<td${x.carga.n === maxN ? ' class="best"' : ""}>${x.carga.n.toLocaleString("pt-BR")}</td>`).join("")}</tr></table></div>
+    <p class="note">Destaque: menor custo e maior capacidade. Quando caem em formatos diferentes, a escolha depende da quantidade e do frete.</p>`;
+}
+
+function mostrarConclusao() {
+  const { tipo, c, res, V, real } = estado;
+  const k = tipo === "lata" ? c.b/c.a : c.p/c.q;
+  const forma = tipo === "lata"
+    ? (k > 1 ? "a tampa custa mais que a lateral, então a lata ideal é alta e estreita" : k < 1 ? "a lateral custa mais, então a lata ideal é baixa e larga" : "com preços iguais, a altura é igual ao diâmetro")
+    : (k > 1 ? "tampa e fundo custam mais, então a caixa ideal tem base pequena e é mais alta" : k < 1 ? "as laterais custam mais, então a caixa ideal é baixa e larga" : "com preços iguais, a caixa ideal é um cubo");
+  const ultimo = estado.passos.at(-1);
+  $("conclusao").innerHTML = `<h2>Conclusão</h2>
+    <p>Para ${f(V, 0)} cm³, a ${res.nome.toLowerCase()} mais barata custa <b>${brl(res.custo)}</b> por unidade. Como ${forma}.</p>
+    <p>A descida do gradiente chegou ao mesmo ponto em ${estado.passos.length - 1} passos (diferença de ${(Math.abs(ultimo.x - res.dims[0])/res.dims[0]*100).toExponential(1).replace(".", ",")}%), o que confirma a solução de Lagrange.</p>
+    ${real ? "<p>A comparação com a embalagem real mostra o que o modelo deixa de fora: ergonomia, logística, desperdício no corte e marketing.</p>" : ""}`;
+}
+
+/* ===================== DESCIDA DO GRADIENTE (gráfico e animação) ===================== */
+function mostrarPasso() {
+  const { tipo, fn, passos, i, res } = estado, alvo = res.dims[0], nomeX = tipo === "lata" ? "r" : "x";
+  $("gdTexto").innerHTML = tipo === "lata"
+    ? "Trocando h = V/(πr²), o custo depende só do raio: <b>C(r) = 2aV/r + 2πb·r²</b>. A curva tem forma de U, e o fundo do U é o ótimo. Partindo de r = ∛V, cada passo anda <b>contra a inclinação</b> (a derivada), que é o sentido em que o custo desce."
+    : "Com base quadrada (y = x) e z = V/x², o custo depende só de x: <b>C(x) = 2p·x² + 4qV/x</b>. A curva tem forma de U, e o fundo do U é o ótimo. Partindo de x = 2∛V, cada passo anda <b>contra a inclinação</b> (a derivada), que é o sentido em que o custo desce.";
+
+  // janela do gráfico: inclui o ótimo e todos os passos
+  const xs = passos.map(p => p.x);
+  const x1 = Math.min(0.4*alvo, 0.8*Math.min(...xs)), x2 = Math.max(2.2*alvo, 1.1*Math.max(...xs));
+  const cMin = fn.C(alvo), y0 = cMin*0.85, y1 = Math.max(cMin*2.2, ...passos.map(p => p.c))*1.05;
+  const W = 560, Hh = 290, l = 70, rt = 16, tp = 14, bt = 46;
+  const px = x => l + (x - x1)/(x2 - x1)*(W - l - rt), py = v => tp + (1 - (Math.min(v, y1) - y0)/(y1 - y0))*(Hh - tp - bt);
+  let curva = ""; for (let k = 0; k <= 160; k++) { const x = x1 + (x2 - x1)*k/160; curva += `${px(x).toFixed(1)},${py(fn.C(x)).toFixed(1)} `; }
+
+  const p = passos[i];
+  // reta tangente no ponto atual: mostra a inclinação C'(x)
+  const dx = (x2 - x1)*0.12, tg = `<line class="tg" x1="${px(p.x - dx)}" y1="${py(p.c - p.d*dx)}" x2="${px(p.x + dx)}" y2="${py(p.c + p.d*dx)}"/>`;
+  let pontos = "";
+  for (let j = 0; j <= i; j++) pontos += `<circle cx="${px(passos[j].x)}" cy="${py(passos[j].c)}" r="${j === i ? 8 : 4}" fill="${j === i ? "#e07a1f" : "var(--acc)"}" opacity="${j === i ? 1 : 0.35 + 0.65*j/Math.max(1, i)}" stroke="var(--card)" stroke-width="1.5"/>`;
+
+  $("gdPlot").innerHTML = `<svg class="sv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Descida do gradiente">
+    <path class="ax" d="M${l},${tp}L${l},${Hh - bt}L${W - rt},${Hh - bt}"/>
+    <polyline class="cv" points="${curva}"/>
+    <line x1="${px(alvo)}" y1="${py(cMin)}" x2="${px(alvo)}" y2="${Hh - bt}" stroke="var(--mute)" stroke-dasharray="4 3"/>
+    <text x="${px(alvo)}" y="${Hh - bt + 16}" text-anchor="middle">${f(alvo, 2)}</text>
+    <text x="${px(alvo) + 8}" y="${py(cMin) + 18}" fill="var(--mute)">mínimo (Lagrange)</text>
+    <text x="${l - 6}" y="${py(cMin) + 4}" text-anchor="end">${brl(cMin)}</text>
+    <text x="${(l + W - rt)/2}" y="${Hh - 8}" text-anchor="middle">${tipo === "lata" ? "raio r (cm)" : "lado da base x (cm)"}</text>
+    <text transform="translate(14,${(tp + Hh - bt)/2}) rotate(-90)" text-anchor="middle">custo por unidade (R$)</text>
+    ${tg}${pontos}</svg>`;
+
+  $("gdCont").textContent = `passo ${i} de ${passos.length - 1}`;
+  if (i === 0) $("gdPasso").innerHTML = `<b>Início:</b> ${nomeX} = ${f(p.x, 3)} cm, custo ${brl(p.c)}. A reta laranja é a tangente: sua inclinação é a derivada C'(${nomeX}) = ${f(p.d, 4)}.`;
+  else {
+    const sentido = p.dAnt > 0 ? "positiva: o custo sobe para a direita, então andamos para a <b>esquerda</b>" : "negativa: o custo desce para a direita, então andamos para a <b>direita</b>";
+    $("gdPasso").innerHTML = `<b>Passo ${i}:</b> a inclinação era ${sentido}. Novo ${nomeX} = <b>${f(p.x, 4)} cm</b>, custo ${brl(p.c)}.` +
+      (i === passos.length - 1 ? ` <b>Fim:</b> a derivada ficou ≈ 0 e a curva é um U (2ª derivada &gt; 0), então este é o mínimo. Lagrange dá ${nomeX} = ${f(alvo, 4)} cm.` : "");
+  }
+}
+
+let timer = null;
+const parar = () => { clearInterval(timer); timer = null; $("gdPlay").textContent = "▶ Animar"; };
+$("gdIni").onclick = () => { parar(); estado.i = 0; mostrarPasso(); };
+$("gdProx").onclick = () => { parar(); estado.i = Math.min(estado.i + 1, estado.passos.length - 1); mostrarPasso(); };
+$("gdPlay").onclick = () => {
+  if (timer) return parar();
+  if (estado.i >= estado.passos.length - 1) estado.i = 0;
+  $("gdPlay").textContent = "⏸ Pausar";
+  timer = setInterval(() => { if (estado.i >= estado.passos.length - 1) return parar(); estado.i++; mostrarPasso(); }, 400);
+};
+
+/* ===================== 3D (gire arrastando) ===================== */
+function solidos() {
+  const { tipo, res, real } = estado, lista = [];
+  if (tipo === "lata") {
+    const [r, h] = res.dims; lista.push({ forma: "cil", r, h, ox: 0, nome: "Ideal" });
+    if (real) lista.push({ forma: "cil", r: real[0]/2, h: real[1], ox: r + real[0]/2 + 0.6*Math.max(r, real[0]/2), nome: "Real" });
+  } else {
+    const [x, y, z] = res.dims; lista.push({ forma: "cx", d: [x, y, z], ox: 0, nome: "Ideal" });
+    if (real) lista.push({ forma: "cx", d: real, ox: x + 0.5*Math.max(x, real[0]), nome: "Real" });
+  }
+  return lista;
+}
+
+function faces(s) {                         // cada sólido vira uma lista de polígonos 3D
+  const F = [];
+  if (s.forma === "cx") {
+    const [dx, dy, dz] = s.d, v = [];
+    for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) v.push([s.ox + i*dx, j*dy - dy/2, k*dz]);
+    [[0, 2, 6, 4], [1, 3, 7, 5], [0, 1, 5, 4], [2, 3, 7, 6], [0, 1, 3, 2], [4, 5, 7, 6]].forEach((f, n) => F.push({ pts: f.map(k => v[k]), tom: [2, 2, 3, 3, 1, 1][n] }));
+  } else {                                   // cilindro ≈ prisma de 48 lados
+    const n = 48, cx = s.ox + s.r, anel = z => Array.from({ length: n }, (_, k) => [cx + s.r*Math.cos(2*PI*k/n), s.r*Math.sin(2*PI*k/n), z]);
+    const baixo = anel(0), cima = anel(s.h);
+    for (let k = 0; k < n; k++) F.push({ pts: [baixo[k], baixo[(k + 1) % n], cima[(k + 1) % n], cima[k]], tom: Math.cos(2*PI*k/n) > 0 ? 2 : 3, lado: true });
+    F.push({ pts: baixo, tom: 1 }, { pts: cima, tom: 1 });
+  }
+  return F;
+}
+
+function desenhar3D() {
+  const cv = $("c3d"), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const css = getComputedStyle(document.documentElement), cor = k => css.getPropertyValue(k).trim();
+  const lista = solidos(), todas = lista.flatMap(s => faces(s).map(fc => ({ ...fc, real: s.nome === "Real" })));
+  const P = todas.flatMap(fc => fc.pts), cen = [0, 1, 2].map(i => (Math.min(...P.map(p => p[i])) + Math.max(...P.map(p => p[i])))/2);
+  const { yaw, pitch } = estado;
+  const proj = ([x, y, z]) => {
+    x -= cen[0]; y -= cen[1]; z -= cen[2];
+    const X = x*Math.cos(yaw) - y*Math.sin(yaw), Y = x*Math.sin(yaw) + y*Math.cos(yaw);
+    return [X, -(z*Math.cos(pitch) - Y*Math.sin(pitch)), Y*Math.cos(pitch) + z*Math.sin(pitch)];
+  };
+  const tam = Math.max(...[0, 1, 2].map(i => Math.max(...P.map(p => p[i])) - Math.min(...P.map(p => p[i]))));
+  const esc = 0.7*Math.min(W, H)/tam;
+  todas.forEach(fc => { fc.q = fc.pts.map(proj); fc.prof = fc.q.reduce((s, p) => s + p[2], 0)/fc.q.length; });
+  todas.sort((A, B) => A.prof - B.prof);    // pinta de trás para frente
+  for (const fc of todas) {
+    ctx.beginPath(); fc.q.forEach(([x, y], k) => k ? ctx.lineTo(W/2 + x*esc, H/2 + y*esc) : ctx.moveTo(W/2 + x*esc, H/2 + y*esc)); ctx.closePath();
+    ctx.fillStyle = fc.real ? cor("--real") : cor("--s" + fc.tom); ctx.fill();
+    if (!fc.lado) { ctx.strokeStyle = cor("--st"); ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  $("leg3d").innerHTML = lista.map(s => `<b>${s.nome}:</b> ${s.forma === "cil" ? `r = ${f(s.r)} cm, h = ${f(s.h)} cm` : s.d.map(v => f(v)).join(" × ") + " cm"}`).join(" &nbsp;·&nbsp; ") +
+    (lista.length > 1 ? " &nbsp;·&nbsp; real em cinza" : "") + " &nbsp;·&nbsp; arraste para girar";
+}
+
+(() => {
+  const cv = $("c3d"); let ini = null;
+  cv.onpointerdown = e => { ini = [e.clientX, e.clientY, estado.yaw, estado.pitch]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
+  cv.onpointermove = e => { if (!ini) return; estado.yaw = ini[2] + (e.clientX - ini[0])*0.01;
+    estado.pitch = Math.max(-0.3, Math.min(1.4, ini[3] + (e.clientY - ini[1])*0.01)); desenhar3D(); };
+  cv.onpointerup = () => { ini = null; cv.style.cursor = "grab"; };
+})();
+
+/* ===================== TESTES ===================== */
+function rodarTestes() {
+  const linhas = []; let falhas = 0;
+  const checar = (desc, ok, det = "") => { falhas += !ok; linhas.push(`<tr><td class="${ok ? "ok" : "falha"}">${ok ? "✓ OK" : "✗ FALHOU"}</td><td>${desc}${det ? `<br><span class="note">${det}</span>` : ""}</td></tr>`); };
+  const errRel = (a, b) => Math.abs(a - b)/Math.abs(b);
+
+  const o = otimoLata(350, 1, 1), A = areaLata(o.r, o.h);
+  checar("Figura 1 da proposta: lata de 350 ml com preços iguais", Math.abs(o.r - 3.82) < 5e-3 && Math.abs(o.h - 7.64) < 5e-3 && Math.abs(A - 275) < 0.5,
+    `r = ${f(o.r)} cm, h = ${f(o.h)} cm, material = ${f(A, 1)} cm²`);
+
+  const rz = [0.5, 1, 2, 3].map(k => { const s = otimoLata(500, 1, k); return s.h/(2*s.r); });
+  checar("Altura ÷ diâmetro ideal = b/a  (b/a = 0,5 · 1 · 2 · 3)", rz.every((v, i) => errRel(v, [0.5, 1, 2, 3][i]) < 1e-12), "h/d = " + rz.map(v => f(v, 3)).join(" · "));
+
+  const cb = otimoCaixa(1000, 1, 1);
+  checar("Caixa de 1 litro com preços iguais é um cubo", [cb.x, cb.y, cb.z].every(v => Math.abs(v - 10) < 1e-9), `${f(cb.x, 3)} × ${f(cb.y, 3)} × ${f(cb.z, 3)} cm`);
+
+  let pior = 0;
+  for (const V of [0.5, 350, 1e6]) for (const u of [0.1, 1, 10]) for (const w of [0.1, 1, 10]) {
+    const fl = funcoes("lata", V, { a: u, b: w }), fc = funcoes("caixa", V, { p: u, q: w });
+    pior = Math.max(pior, errRel(descidaGradiente(fl.C, fl.dC, fl.inicio).at(-1).x, otimoLata(V, u, w).r),
+                          errRel(descidaGradiente(fc.C, fc.dC, fc.inicio).at(-1).x, otimoCaixa(V, u, w).x));
+  }
+  checar("Descida do gradiente = fórmula de Lagrange em 54 combinações de volume e preço (lata e caixa)", pior < 1e-5, `maior erro relativo: ${pior.toExponential(1).replace(".", ",")}`);
+
+  const Cmin = V => { const s = otimoLata(V, 1, 2); return custoLata(s.r, s.h, 1, 2); };
+  const lam = 2*1/otimoLata(350, 1, 2).r, dC = (Cmin(350.001) - Cmin(349.999))/0.002;
+  checar("λ = dC*/dV: o multiplicador de Lagrange é o custo extra por cm³ a mais", errRel(lam, dC) < 1e-6, `λ = ${f(lam, 6)}   dC*/dV = ${f(dC, 6)}`);
+
+  const n = cargaCaixa([10, 10, 10], [120, 100, 100]).n;
+  checar("Caminhão 120 × 100 × 100 cm leva 12 × 10 × 10 = 1.200 cubos de 10 cm", n === 1200, `calculado: ${n.toLocaleString("pt-BR")}`);
+
+  const rl = otimoLata(350, 1, 1), extra = custoLata(rl.r, rl.h, 1, 1)/custoLata(otimoLata(PI*rl.r**2*rl.h, 1, 1).r, otimoLata(PI*rl.r**2*rl.h, 1, 1).h, 1, 1) - 1;
+  checar("Embalagem igual à ideal gasta 0% a mais", Math.abs(extra) < 1e-12, `diferença: ${f(extra*100, 6)}%`);
+
+  $("tLista").innerHTML = linhas.join("");
+  $("tResumo").innerHTML = falhas ? `<span class="falha">${falhas} teste(s) falharam.</span>` : `<span class="ok">Resultado: todos os testes passaram.</span>`;
+}
+
+/* ===================== EVENTOS ===================== */
+function trocarFormato() {
+  const lata = formato() === "lata";
+  document.querySelectorAll(".soLata").forEach(e => e.hidden = !lata);
+  document.querySelectorAll(".soCaixa").forEach(e => e.hidden = lata);
+  $("V").value = lata ? 350 : 1000;
+  if (!$("out").hidden) calcular();
+}
+document.querySelectorAll("input[name=fmt]").forEach(r => r.addEventListener("change", trocarFormato));
+$("go").onclick = () => { parar(); calcular(); };
+$("tRodar").onclick = rodarTestes;
+addEventListener("resize", () => { if (estado && !$("out").hidden) desenhar3D(); });
+trocarFormato();
+</script>
+</body>
+</html>
